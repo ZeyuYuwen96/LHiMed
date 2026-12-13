@@ -15,4 +15,4 @@ Each script generates its own data and runs 2,000 permutations by default. The s
 
 Use `--outdir <directory>` to change the output location, `--weight-design mean` for equal true weights, or `--dry-run` to inspect the configuration. `--show-results` prints saved metrics. TPR and FDP describe one simulated dataset, not an average across seeds.
 
-The runnable method subset is bundled in `source_code_from_original/`; no files outside this folder are imported.
+The runnable method subset is bundled in `source_code_from_original/`.
