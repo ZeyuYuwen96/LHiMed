@@ -146,7 +146,6 @@ order in `M`.
 | `n_pilot` | `50` | Complete-visit Stage 1 pilot count |
 | `bcd_iters` | `30` | Maximum temporal-weight updates |
 | `bcd_tol` | `None` | Uses `1e-4` except unequal binary (`1e-3`) |
-| `w_c` | `1.5` | Complete-visit Stage 1 scalar-test bound; vector test is used |
 | `logit_c_min/max/num` | `None` | Logistic grid: `(0, 2, 10)` complete, `(-2, 4, 25)` unequal binary, `(-1, 2, 10)` unequal continuous |
 | `stage2_max_refit` | `10` | Unequal-visit logistic refit cap |
 | `verbose` | `False` | Print unequal-visit diagnostics |
