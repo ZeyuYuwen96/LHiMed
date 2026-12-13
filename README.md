@@ -1,6 +1,6 @@
 # LHiMed examples
 
-This folder contains two one-seed simulation examples of LHiMed with a measured confounder. The [COVID real-data example](covid_real_data/README.md) is separate.
+This folder contains two one-seed simulation examples of LHiMed with a measured confounder and a COVID real-data example(covid_real_data/README.md).
 
 ## Run
 
