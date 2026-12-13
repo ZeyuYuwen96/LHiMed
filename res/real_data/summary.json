@@ -1,0 +1,14 @@
+{
+  "q": 0.05,
+  "seed": 2,
+  "cv": 5,
+  "permutations": 2000,
+  "unequal_visits": true,
+  "family": "binary",
+  "n": 214,
+  "K": 3000,
+  "J": 3,
+  "n_screened": 91,
+  "n_candidates": 10,
+  "n_selected": 2
+}
