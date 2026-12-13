@@ -1,0 +1,12 @@
+{
+  "family": "continuous",
+  "seed": 42,
+  "permutations": 2000,
+  "n": 300,
+  "K": 1000,
+  "J": 4,
+  "n_selected": 9,
+  "power_tpr": 0.9,
+  "realized_fdp": 0.0,
+  "results_source": "completed one-dataset example run; CSV p-values and weights use printed precision"
+}
