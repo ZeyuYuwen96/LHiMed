@@ -18,6 +18,7 @@ GROUPS = {
     "visits": ("t3_visit_2", "t3_visit_4", "t3_visit_10"),
 }
 METRICS = ("ie_tpr_v", "ie_fdr_v", "ie_n_v")
+FIXED_MEAN_WEIGHT_METRICS = ("mean_ie_tpr_v", "mean_ie_fdr_v")
 SENSITIVITY = {
     **{label: "n_true" for label in GROUPS["sparsity"]},
     **{label: "beta_signal" for label in GROUPS["beta_binary"] + GROUPS["beta_continuous"]},
@@ -38,16 +39,18 @@ def main():
         base = REPO / "res" / "simulation" / "reproduced_results" / design
         for scenario in SCENARIOS:
             groups = ("sparsity", "beta_binary" if scenario.startswith("binary") else "beta_continuous", "visits")
-            outdir = REPO / "res" / "simulation" / design / scenario
+            outdir = (REPO / "res" / "simulation" / "reproduced_results"
+                      / "summaries" / design / scenario)
             outdir.mkdir(parents=True, exist_ok=True)
             output = []
+            metrics = METRICS + (FIXED_MEAN_WEIGHT_METRICS if design == "uneven_weight" else ())
             for group in groups:
                 for label in GROUPS[group]:
                     replicates = read_csv(base / scenario / label / "results.csv")
                     if len(replicates) != 50:
                         raise ValueError(f"Expected 50 replicates for {design}/{scenario}/{label}")
                     row = {"sensitivity": SENSITIVITY[label], "setting": label, "replicates": 50}
-                    for metric in METRICS:
+                    for metric in metrics:
                         values = np.array([float(rep[metric]) for rep in replicates])
                         row[metric + "_mean"] = float(values.mean())
                         row[metric + "_sd"] = float(values.std(ddof=1))

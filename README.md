@@ -233,14 +233,15 @@ J=2, `(0.1, 0.2, 0.2, 0.5)` for J=4, and
 `data/simulation/settings.csv` lists the 72 settings, and
 `data/simulation/seed_manifest.csv` lists all 3,600 replicate seeds. The
 per-setting manifests used directly by the runner are under
-`data/simulation/<weight design>/seed_manifests/`. The published metric
-summaries are in
-`res/simulation/<weight design>/<scenario>/sensitivity_summary.csv`.
+`data/simulation/<weight design>/seed_manifests/`. The compact reference
+summaries are in `res/simulation/<weight design>/<scenario>/sensitivity_summary.csv`.
 Each CSV contains all nine settings for that outcome/confounder/weight
 scenario, with a `sensitivity` column identifying the sample-size, signal
-strength, or visit-count analysis. Per-seed replicate rows and intermediate
-DGP archives are generated locally and are not part of the published result
-tables. The large generated `X, M, C, Y` arrays are not stored in Git.
+strength, or visit-count analysis. The four uneven-weight tables also report
+mean and SD for the fixed-mean-weight comparison's IE power and FDR. Per-seed
+replicate rows and intermediate DGP archives are generated locally and are
+not part of the published result tables. The large generated `X, M, C, Y`
+arrays are not stored in Git.
 
 Use Python 3.11 and the versions in `simulation/requirements.txt` for the
 closest numerical reproduction. From the repository root:
@@ -261,8 +262,9 @@ IDs 0–35 for each weight design. Each task runs one setting with its saved
 50-seed manifest.
 
 Rerun outputs go to the ignored `res/simulation/reproduced_results/`
-directory. After rerunning the full grid, regenerate the combined summaries
-and compare their metrics with the published files:
+directory. Regenerated summaries go under its `summaries/` subdirectory, so
+the reference tables above are not overwritten. After rerunning the full
+grid, regenerate and compare the summaries:
 
 ```bash
 python simulation/run_lhimed.py --all
@@ -270,10 +272,9 @@ python simulation/summarize_lhimed.py
 python simulation/verify_published.py --compare-reproduced
 ```
 
-The final LHiMed power and FDR columns are `ie_tpr_v` and `ie_fdr_v`;
-`mean_ie_tpr_v` and
-`mean_ie_fdr_v` are the fixed-mean-weight comparison. The saved results and
-seeds were checked against the final analysis archive, and a fresh
-72-setting rerun matched all 3,600 LHiMed replicate rows. This repository
-contains LHiMed simulation results only; benchmark curves in the manuscript
-come from separately reported methods.
+The final adaptive-weight LHiMed power and FDR columns are `ie_tpr_v` and
+`ie_fdr_v`; `mean_ie_tpr_v` and `mean_ie_fdr_v` are the fixed-mean-weight
+comparison. The saved results and seeds were checked against the final
+analysis archive, and a fresh 72-setting rerun matched all 3,600 LHiMed
+replicate rows. This repository contains LHiMed simulation results only;
+benchmark curves in the manuscript come from separately reported methods.

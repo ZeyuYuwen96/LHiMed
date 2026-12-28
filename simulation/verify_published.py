@@ -24,6 +24,7 @@ CONTINUOUS_SETTINGS = (
     "t3_visit_2", "t3_visit_4", "t3_visit_10",
 )
 METRICS = ("ie_tpr_v", "ie_fdr_v", "ie_n_v")
+FIXED_MEAN_WEIGHT_METRICS = ("mean_ie_tpr_v", "mean_ie_fdr_v")
 
 
 def rows(path):
@@ -68,6 +69,9 @@ def main():
             summary_rows = rows(summary_path)
             summary = {row["setting"]: row for row in summary_rows}
             assert len(summary_rows) == 9 and set(summary) == set(labels), (design, scenario, "summary settings")
+            metrics = METRICS + (
+                FIXED_MEAN_WEIGHT_METRICS if design == "uneven_weight" else ()
+            )
             for label in labels:
                 manifest = rows(manifest_root / label / "replicate_seeds.csv")
                 seeds = [int(row["seed"]) for row in manifest]
@@ -80,12 +84,30 @@ def main():
                                    / design / scenario / label / "results.csv")
                     result = rows(result_path)
                     assert len(result) == 50, (design, scenario, label, "replicates")
-                    for metric in METRICS:
+                    for metric in metrics:
                         values = np.array([float(rep[metric]) for rep in result])
                         assert close(values.mean(), published[metric + "_mean"]), (design, scenario, label, metric, "mean")
                         assert close(values.std(ddof=1), published[metric + "_sd"]), (design, scenario, label, metric, "sd")
                 settings += 1
-    suffix = " and reproduced metrics" if args.compare_reproduced else " and summary tables"
+            if args.compare_reproduced:
+                reproduced_path = (
+                    REPO / "res" / "simulation" / "reproduced_results" / "summaries"
+                    / design / scenario / "sensitivity_summary.csv"
+                )
+                reproduced_rows = rows(reproduced_path)
+                reproduced = {row["setting"]: row for row in reproduced_rows}
+                assert len(reproduced_rows) == 9 and set(reproduced) == set(labels), (
+                    design, scenario, "reproduced summary settings"
+                )
+                for label in labels:
+                    for metric in metrics:
+                        for statistic in ("mean", "sd"):
+                            key = f"{metric}_{statistic}"
+                            assert close(reproduced[label][key], summary[label][key]), (
+                                design, scenario, label, metric, statistic,
+                                "summary comparison"
+                            )
+    suffix = " and regenerated summaries/replicate metrics" if args.compare_reproduced else " and published summary tables"
     print(f"Verified saved seed manifests{suffix} for {settings} settings.")
 
 
