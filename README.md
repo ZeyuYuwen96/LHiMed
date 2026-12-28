@@ -54,8 +54,7 @@ three visits. Run:
 PYTHONPATH=src python examples/real_data/covid/run_covid.py
 ```
 
-With seed 2 and 2,000 permutations, the estimated temporal weights are
-`[0.0250, 0.6129, 0.3621]`. There are **2 discoveries**:
+With seed 2 and 2,000 permutations, there are **2 discoveries**:
 
 | Gene ID | Symbol | Weighted alpha | Beta | Raw joint p | BH-adjusted p |
 | --- | --- | ---: | ---: | ---: | ---: |
