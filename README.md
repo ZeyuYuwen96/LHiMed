@@ -75,39 +75,16 @@ and selected-mediator CSV files, temporal weights, and a JSON summary.
 
 #### SLE
 
-We applied LHiMed to a longitudinal study of 158 pediatric patients with
-systemic lupus erythematosus (SLE) followed for up to four years. Blood
-transcriptomic and clinical data are from [GEO GSE65391](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65391).
-Gene expression was measured using the Illumina HumanHT-12 V4.0 Expression
-BeadChip. The 43,799 probes were mapped to 19,329 gene identifiers; expression
-values were averaged when multiple probes mapped to the same gene. Of the
-resulting gene-level features, 16,308 were annotated as human protein-coding
-genes and retained.
+The SLE cohort comes from [Banchereau et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/27040498/)
+and is available as [GEO GSE65391](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65391).
+We analyzed 131 patients with at least two visits, using treatment intensity
+as exposure, longitudinal gene expression as mediators, change in SLEDAI as
+the outcome, and age as a covariate. The 3,000 highest-variance protein-coding
+genes were analyzed. LHiMed identified **CXCL10, MMP9, RAP1GAP, BTLA, CAMP,
+CA4, RSAD2, and ANKRD22**.
 
-For longitudinal mediation analysis, we included 131 subjects with at least
-two observed visits. Of these, 20 had two visits, 16 had three, 11 had four,
-18 had five, and 66 had six or more. To cap each subject at six visits, we
-selected visits at approximately equally spaced quantiles across that
-subject's available visits. Treatment intensity was the exposure,
-longitudinal gene-expression trajectories were candidate mediators, and
-change in SLE Disease Activity Index (SLEDAI) score from the first to last
-visit was the outcome. Age was included as a covariate in both the mediator
-and outcome models. We selected the 3,000 genes with the highest expression
-variance across subjects and visits for mediation analysis.
-
-The processed inputs are in `data/real_data/sle/`: `X.npy` (exposure),
-`M.npy` (131 subjects × 3,000 mediators × up to 6 visits), `C.npy` (age), and
-`Y.npy` (SLEDAI change). Missing visits are stored as trailing all-zero
-slices in `M.npy`, so the runner infers each subject's observed visit count
-from `M`. Mediator annotations are in `mediator_features.csv`; subject and
-mediator orders align across files. LHiMed identified eight genes:
-**CXCL10, MMP9, RAP1GAP, BTLA, CAMP, CA4, RSAD2, and ANKRD22**. The archived
-outputs are in `res/real_data/sle/`: `selected_mediators.csv` contains the
-eight selected genes, and `indirect_effect_results.csv` contains results for
-all 3,000 analyzed mediators.
-
-The SLE runner is `examples/real_data/sle/run_sle.py`. Run it with its
-original seed 2 and 2,000 permutations:
+Processed inputs are in `data/real_data/sle/`; results are in
+`res/real_data/sle/`. Run the analysis with seed 2 and 2,000 permutations:
 
 ```bash
 python examples/real_data/sle/run_sle.py
