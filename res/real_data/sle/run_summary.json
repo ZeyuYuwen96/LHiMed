@@ -1,0 +1,51 @@
+{
+  "dataset": "GSE65391",
+  "n": 131,
+  "K": 3000,
+  "J_max": 6,
+  "q": 0.05,
+  "n_stage1_screen_all": 72,
+  "n_stage1_screen": 72,
+  "stage1_screen_rule": "Stage 1 Bonferroni alpha=0.05 over K=3000 (threshold=1.67e-05)",
+  "n_beta_tested": 34,
+  "perm_B": 2000,
+  "perm_stat": "t",
+  "ie_selection_rule": "BH_on_max_raw_alpha_beta_p_over_lasso_candidates",
+  "ie_bh_family": "stage2_lasso_candidates",
+  "n_ie_bh_family": 34,
+  "n_stage2_selected": 34,
+  "n_ie_selected": 8,
+  "Ji_star_counts": {
+    "2": 20,
+    "3": 16,
+    "4": 11,
+    "5": 18,
+    "6": 66
+  },
+  "n_at_visit": [
+    131,
+    131,
+    111,
+    95,
+    84,
+    66
+  ],
+  "n_stage2_lasso_candidate": 34,
+  "n_stage2_nominal": 12,
+  "n_ie_nominal": 12,
+  "data_dir": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data",
+  "prescreen": "variance",
+  "outcome": "Y_change_last_first",
+  "M_version": "K3000",
+  "input_files": {
+    "X": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/X_variance_J6.npy",
+    "C": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/C_age_variance_J6.npy",
+    "Y": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/Y_change_last_first_variance_J6.npy",
+    "M": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/M_K3000_variance_J6.npy",
+    "Ji_star": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/Ji_star_variance_J6.npy"
+  },
+  "feature_path": "/blue/li.chen1/zeyu.yuwen/longhdm_run/gse65391_protein_coding_variance_K3000_J6_rerun_20260929/data/M_K3000_variance_features.csv",
+  "analysis_type": "alpha_screen_lasso_joint_IE_BH_tex_aligned",
+  "beta_coefficient_scale": "original_weighted_mediator_summary",
+  "permutation_scheme": "covariate_adjusted_mediator_residual_fixed_selection"
+}

@@ -1,0 +1,6 @@
+# Versions in the environment used to check the archived simulation outputs.
+numpy==2.4.3
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.8.0
+statsmodels==0.14.6

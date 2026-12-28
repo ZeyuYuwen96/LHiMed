@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+res/simulation/reproduced_results/
+res/simulation/example/
+res/real_data/sle/reproduced/
+simulation/slurm_logs/
